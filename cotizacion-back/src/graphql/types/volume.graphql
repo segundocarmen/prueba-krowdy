@@ -1,0 +1,26 @@
+
+scalar Date
+  type Volume {
+    id: ID!
+    name: String
+    code: String
+    count_kg: Int
+    created_at: Date
+    updated_at: Date
+    operations: [OperationVolume]
+  }
+
+  input VolumeInput {
+    name: String!
+    code: String
+    count_kg: String
+  }
+ 
+  type Query {
+    volumes: [Volume]
+    volume(id: ID!): Volume
+  }
+ 
+  type Mutation {
+    addVolume(input: VolumeInput!): Volume
+  }

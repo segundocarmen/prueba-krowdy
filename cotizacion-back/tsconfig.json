@@ -1,0 +1,31 @@
+{
+    "compilerOptions": {
+      "esModuleInterop": true,
+        "module": "commonjs",
+        "declaration": true,
+        "removeComments": true,
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "emitDecoratorMetadata": true,
+        "allowImportingTsExtensions": true,
+        "noEmit": true,
+        "experimentalDecorators": true,
+        "allowSyntheticDefaultImports": true,
+        "target": "es2017",
+        "sourceMap": true,
+        "outDir": "./dist",
+        "baseUrl": "./",
+        "resolveJsonModule": true,
+        "paths": {
+            "@generated/*": ["generated/*"],
+            "@src/*": ["src/*"],
+        },
+        "incremental": true,
+        "skipLibCheck": true,
+        "strictNullChecks": false,
+        "noImplicitAny": false,
+        "strictBindCallApply": false,
+        "forceConsistentCasingInFileNames": false,
+        "noFallthroughCasesInSwitch": false
+    }
+}

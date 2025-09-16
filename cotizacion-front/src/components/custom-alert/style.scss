@@ -1,0 +1,25 @@
+.custom-alert{
+    width: 96%;
+    margin: 0 2%;
+    position: absolute;
+    top: 10px;
+    border-radius: 7px;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.alert-success{
+    background: rgba(229, 246, 216, 0.9);
+}
+
+.alert-info{
+    background: rgba(211, 242, 246, 0.9);
+}
+
+.alert-warning{
+    background: rgba(	246, 234, 211, 0.9);
+}
+
+.alert-error{
+    background: rgba(246, 211, 211, 0.9);
+}

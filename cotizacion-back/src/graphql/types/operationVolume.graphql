@@ -1,0 +1,10 @@
+scalar Date
+scalar Decimal
+
+  type OperationVolume {
+    operation: Operation
+    volume: Volume
+    price: Decimal
+    created_at: Date
+    updated_at: Date
+  }

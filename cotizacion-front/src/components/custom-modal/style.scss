@@ -1,0 +1,127 @@
+.customModal__backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.customModal {
+    position: relative;
+    background-color: #fff;
+    width: 90%;
+    min-height: 250px;
+    border-radius: 8px;
+    overflow: auto;
+    height: auto;
+    padding: 1rem;
+    box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08),
+        0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+    .customModal__wrapper {
+        height: calc(250px - 2rem);
+    }
+}
+
+.customModal.xs {
+    max-width: 380px;
+    max-height: 380px;
+}
+
+.customModal.sm {
+    max-width: 440px;
+    max-height: 500px;
+}
+
+.customModal.lg {
+    max-width: 540px;
+    max-height: 600px;
+}
+
+.customModal.xl {
+    max-width: 1090px;
+    max-height: 800px;
+}
+
+.customModal__wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.customModal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.customModal__header span {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.88);
+    cursor: default;
+}
+
+.close_button {
+    width: 24px;
+    height: 24px;
+    background-image: url('./assets/close.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.customModal__footer {
+    bottom: 1rem;
+    position: absolute;
+    width: calc(100% - 2rem);
+
+    .footer_content {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+    }
+    button {
+        min-width: 100px;
+        padding: 0.5rem;
+        border-radius: 8px;
+        border: 1px solid #d9d9d9;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 400;
+        color: rgba(0, 0, 0, 0.88);
+        display: flex;
+        line-height: 20px;
+        &:first-child {
+            margin-right: 0.5rem;
+        }
+    }
+    button.enabled {
+        &:hover {
+            border-color: #1677ff;
+            color: #1677ff;
+        }
+    }
+    button.enabled.accept_button {
+        background-color: #1677ff;
+        color: #ffffff;
+        &:hover {
+            background-color: #4096ff;
+            border-color: #4096ff;
+            color: #ffffff;
+        }
+    }
+    button:disabled,
+    button.disabled {
+        background-color: rgba(0, 0, 0, 0.04);
+        border: 1px solid #d9d9d9;
+        cursor: not-allowed;
+        color: rgba(0, 0, 0, 0.25);
+    }
+}

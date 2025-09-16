@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String          @id @default(uuid())
+  name              String          @db.VarChar(100)
+  last_name         String          @db.VarChar(100)
+  created_at        DateTime        @default(now())
+  updated_at        DateTime        @default(now())
+  plants             Plant[]         
+}
+
+model Plant {
+  id                String          @id @default(uuid())
+  name              String          @db.VarChar(50)
+  description       String          @db.MediumText
+  created_at        DateTime        @default(now())
+  updated_at        DateTime        @default(now())
+  user              User            @relation(fields: [userId], references: [id])
+  userId            String
+  operations         Operation[]
+}
+
+model Operation {
+  id                String          @id @default(uuid())
+  name              String          @db.VarChar(50)
+  description       String          @db.MediumText
+  created_at        DateTime        @default(now())
+  updated_at        DateTime        @default(now())
+  plant             Plant           @relation(fields: [plantId], references: [id])
+  plantId           String
+  volumes           OperationVolume[]
+}
+
+model Volume {
+  id                String          @id @default(uuid())
+  name              String          @db.VarChar(20)
+  code              String          @db.VarChar(8)
+  count_kg          Int             @db.Int
+  created_at        DateTime        @default(now())
+  updated_at        DateTime        @default(now())
+  operations        OperationVolume[]
+}
+
+model OperationVolume {
+  operation         Operation       @relation(fields: [operation_id], references: [id])
+  operation_id      String          
+  volume            Volume          @relation(fields: [volume_id], references: [id])
+  volume_id         String
+  price             Decimal         @db.Decimal(10,2)
+  created_at        DateTime        @default(now())
+  updated_at        DateTime        @default(now())
+  @@unique([operation_id, volume_id])
+  @@id([operation_id, volume_id])
+}

@@ -1,0 +1,21 @@
+
+services:
+  cotizaciontmysqldb:
+    container_name: cotizacion-mysql-db
+    restart: always
+    image: mysql
+    ports:
+      - 3306:3306
+    volumes:
+      - C:\Docker\Mysql:/var/lib/mysql
+    environment:
+      MYSQL_USER: scarmen
+      MYSQL_PASSWORD: 45629406
+      MYSQL_ROOT_PASSWORD: 45629406
+      MYSQL_DATABASE: cotizacion
+    command:
+      [
+        'mysqld',
+        '--character-set-server=utf8',
+        '--collation-server=utf8_unicode_ci'
+      ]

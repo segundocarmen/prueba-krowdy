@@ -1,0 +1,40 @@
+
+scalar Date
+scalar Decimal
+  type Operation {
+    id: ID!
+    name: String
+    description: String
+    created_at: Date
+    updated_at: Date
+    plant: Plant!
+    volumes: [OperationVolume]
+  }
+
+  input OperationInput {
+    name: String!
+    description: String!
+    plantId: String!
+  }
+
+  input DetailAssignation {
+    volume: String
+    price: Decimal
+  }
+
+  input AssignationInput {
+    operation: String!
+    details: [DetailAssignation]
+  }
+ 
+  type Query {
+    operations: [Operation]
+    operation(id: ID!): Operation
+    operationsByPlant(id: ID!): [Operation]
+  }
+ 
+  type Mutation {
+    addOperation(input: OperationInput!): Operation
+    saveAssignation(input: AssignationInput!): Operation
+  }
+
